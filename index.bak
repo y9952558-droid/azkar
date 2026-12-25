@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>أذكار | شهيد الغربة محمد إبراهيم</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --gold:#e8c97a; --gold2:#f7e3a8; --teal:#00e6a8; --blue:#2ee6ff;
+    --glass:rgba(255,255,255,.055); --line:rgba(255,255,255,.09);
+    --text:#eef6fb; --dim:#8aa0b2;
+  }
+  html,body{min-height:100%}
+  body{
+    font-family:"Segoe UI",Tahoma,sans-serif;color:var(--text);
+    background:radial-gradient(circle at 50% 0%,#0c1620 0%,#05070c 65%);
+    overflow-x:hidden;display:flex;justify-content:center;min-height:100vh;
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.4;pointer-events:none;z-index:0}
+  .b1{width:320px;height:320px;background:#0f6b5c;top:-140px;right:-100px;animation:fl1 16s ease-in-out infinite}
+  .b2{width:260px;height:260px;background:#8a6a1f;bottom:-80px;left:-100px;animation:fl2 19s ease-in-out infinite}
+  @keyframes fl1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,35px) scale(1.12)}}
+  @keyframes fl2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-25px) scale(1.1)}}
+
+  .wrap{width:100%;max-width:480px;padding:18px 14px 90px;position:relative;z-index:1;animation:in .8s ease}
+  @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Dedication */
+  .dedication{
+    text-align:center;padding:24px 18px 22px;margin-bottom:16px;border-radius:26px;
+    background:linear-gradient(180deg,rgba(232,201,122,.10),rgba(255,255,255,.02));
+    border:1px solid rgba(232,201,122,.22);position:relative;overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .dedication::before{
+    content:"";position:absolute;top:-60%;left:50%;transform:translateX(-50%);
+    width:160%;height:120%;background:radial-gradient(ellipse at center,rgba(232,201,122,.18),transparent 60%);
+    pointer-events:none;
+  }
+  .photo-wrap{
+    position:relative;width:132px;height:132px;margin:0 auto 14px;border-radius:50%;
+    padding:4px;background:linear-gradient(135deg,#f7e3a8,#c9a24a,#8a6a1f,#f7e3a8);
+    background-size:300% 300%;animation:ring 8s linear infinite;
+    box-shadow:0 0 30px rgba(232,201,122,.35);
+  }
+  @keyframes ring{to{background-position:300% 0}}
+  .photo-wrap img{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+    border:3px solid #05070c;transition:transform .5s;
+  }
+  .photo-wrap:hover img{transform:scale(1.06)}
+  .ded-label{
+    display:inline-block;font-size:12.5px;letter-spacing:3px;color:var(--gold);
+    padding:5px 14px;border:1px solid rgba(232,201,122,.35);border-radius:999px;
+    margin-bottom:10px;background:rgba(232,201,122,.06);
+  }
+  .ded-name{
+    font-size:29px;font-weight:800;letter-spacing:.5px;line-height:1.3;
+    background:linear-gradient(90deg,#f7e3a8,#e8c97a,#c9a24a,#f7e3a8);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(232,201,122,.25));
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .ded-line{display:block;width:70px;height:2px;margin:12px auto 10px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .ded-dua{font-size:13.5px;color:#c8d6e2;opacity:.92;line-height:1.8}
+
+  /* Tabs */
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;padding:4px;margin-bottom:14px;
+    background:var(--glass);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:none;background:transparent;color:var(--dim);
+    font-family:inherit;font-size:13px;font-weight:650;padding:9px 15px;border-radius:14px;
+    cursor:pointer;transition:.25s;white-space:nowrap;
+  }
+  .tab.active{background:linear-gradient(135deg,var(--gold),#c9a24a);color:#1a1408;
+    box-shadow:0 0 18px rgba(232,201,122,.3)}
+
+  .section-title{display:flex;justify-content:space-between;align-items:center;margin:6px 4px 10px}
+  .section-title h2{font-size:15px;color:var(--gold);font-weight:700}
+  .reset{border:none;background:rgba(255,255,255,.06);color:var(--dim);font-family:inherit;
+         font-size:12px;padding:7px 12px;border-radius:12px;cursor:pointer}
+  .reset:active{background:rgba(255,255,255,.12)}
+
+  .cards{display:flex;flex-direction:column;gap:10px}
+  .card{
+    background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:15px 16px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    cursor:pointer;transition:transform .12s, background .25s, border-color .25s;
+    position:relative;overflow:hidden;animation:cardIn .5s ease both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .card:active{transform:scale(.985);background:rgba(255,255,255,.08)}
+  .card.done{border-color:rgba(0,230,168,.35);background:rgba(0,230,168,.06)}
+  .card.done::after{
+    content:"تم بحمد الله ✓";position:absolute;top:10px;left:14px;font-size:11px;
+    color:var(--teal);font-weight:700;
+  }
+  .card .txt{font-size:15.5px;line-height:1.95}
+  .card .rep{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .card .rep small{font-size:11.5px;color:var(--dim)}
+  .badge{
+    min-width:44px;text-align:center;font-size:13px;font-weight:700;color:var(--gold);
+    background:rgba(232,201,122,.1);border:1px solid rgba(232,201,122,.25);
+    padding:3px 10px;border-radius:999px;direction:ltr;transition:.2s;
+  }
+  .card.done .badge{color:var(--teal);background:rgba(0,230,168,.1);border-color:rgba(0,230,168,.3)}
+
+  footer{
+    text-align:center;margin-top:26px;padding:18px 12px;font-size:12.5px;color:var(--dim);
+    line-height:1.9;
+  }
+  footer b{color:var(--gold);font-weight:700}
+
+  .toast{
+    position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(20px);
+    background:rgba(12,20,26,.92);border:1px solid rgba(232,201,122,.3);color:var(--gold2);
+    padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;z-index:10;
+    backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+</style>
+<style>.photo-wrap{width:160px;height:160px;overflow:hidden}.photo-wrap::before{content:"";position:absolute;top:4px;right:4px;bottom:4px;left:4px;border-radius:50%;background:url(photo.webp) center/cover;filter:blur(14px) brightness(.55);z-index:0}.photo-wrap img{position:relative;z-index:1;object-fit:contain}</style></head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<div class="wrap">
+  <div class="dedication">
+    <div class="photo-wrap">
+      <img src="photo.webp" alt="المرحوم محمد إبراهيم">
+    </div>
+    <div class="ded-label">شهيد الغربة</div>
+    <h1 class="ded-name">محمد إبراهيم</h1>
+    <span class="ded-line"></span>
+    <p class="ded-dua">اللهم اغفر له وارحمه، واجعل قبره روضةً من رياض الجنة<br>وأسكنه الفردوس الأعلى من الجنة</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="section-title">
+    <h2 id="secTitle">أذكار الصباح</h2>
+    <button class="reset" id="resetBtn">تصفير القسم</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <footer>
+    اللهم اجعل هذا العمل صدقةً جارية لروح<br>
+    <b>شهيد الغربة محمد إبراهيم</b>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SECTIONS = [
+  { id:"morning", title:"أذكار الصباح", items:[
+    { t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", r:1, n:"آية الكرسي" },
+    { t:"﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾", r:3, n:"سورة الإخلاص" },
+    { t:"﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...﴾", r:3, n:"سورة الفلق" },
+    { t:"﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ...﴾", r:3, n:"سورة الناس" },
+    { t:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.", r:1 },
+    { t:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", r:1 },
+    { t:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", r:1, n:"سيد الاستغفار" },
+    { t:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", r:3 },
+    { t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", r:100 }
+  ]},
+  { id:"evening", title:"أذكار المساء", items:[
+    { t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", r:1, n:"آية الكرسي" },
+    { t:"﴿قُلْ هُوَ اللَّهُ أَحَدٌ...﴾", r:3 },
+    { t:"﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...﴾", r:3 },
+    { t:"﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ...﴾", r:3 },
+    { t:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.", r:1 },
+    { t:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.", r:1 },
+    { t:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", r:3 },
+    { t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", r:100 }
+  ]},
+  { id:"night", title:"أذكار النوم", items:[
+    { t:"آية الكرسي: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...﴾", r:1 },
+    { t:"﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ و﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾ و﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾ — يقرأهن وينفث في كفيه ويمسح بهما ما استطاع من جسده.", r:3 },
+    { t:"بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.", r:1 },
+    { t:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.", r:3 },
+    { t:"سُبْحَانَ اللَّهِ.", r:33 },
+    { t:"الْحَمْدُ لِلَّهِ.", r:33 },
+    { t:"اللَّهُ أَكْبَرُ.", r:34 }
+  ]},
+  { id:"tasbeeh", title:"التسابيح", items:[
+    { t:"سُبْحَانَ اللَّهِ.", r:33 },
+    { t:"الْحَمْدُ لِلَّهِ.", r:33 },
+    { t:"اللَّهُ أَكْبَرُ.", r:33 },
+    { t:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.", r:10 },
+    { t:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", r:100 },
+    { t:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", r:33 },
+    { t:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ.", r:100 }
+  ]},
+  { id:"dua", title:"الدعاء", items:[
+    { t:"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ.", r:1, n:"دعاء للمرحوم" },
+    { t:"اللَّهُمَّ أَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.", r:1 },
+    { t:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.", r:3 },
+    { t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَىٰ وَالتُّقَىٰ وَالْعَفَافَ وَالْغِنَىٰ.", r:3 }
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+let current = SECTIONS[0].id;
+let counts = JSON.parse(localStorage.getItem("azkar_counts") || "{}");
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove("show"), 1500);
+}
+
+function renderTabs(){
+  $("#tabs").innerHTML = SECTIONS.map(s =>
+    `<button class="tab ${s.id===current?"active":""}" data-id="${s.id}">${s.title}</button>`
+  ).join("");
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+    current = b.dataset.id; renderTabs(); renderSection();
+  }));
+}
+
+function renderSection(){
+  const sec = SECTIONS.find(s => s.id === current);
+  $("#secTitle").textContent = sec.title;
+  $("#cards").innerHTML = sec.items.map((item, i) => {
+    const key = sec.id + "-" + i;
+    const c = counts[key] || 0;
+    const done = c >= item.r;
+    return `<div class="card ${done?"done":""}" data-key="${key}" data-rep="${item.r}" style="animation-delay:${i*0.04}s">
+      <div class="txt">${item.t}</div>
+      <div class="rep">
+        <small>${item.n || "اضغط للتسبيح"} • ${item.r} مرة</small>
+        <span class="badge">${c}/${item.r}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const key = card.dataset.key;
+      const rep = parseInt(card.dataset.rep, 10);
+      let c = counts[key] || 0;
+      if (c >= rep){ toast("تم بحمد الله ✓"); return; }
+      c++; counts[key] = c;
+      localStorage.setItem("azkar_counts", JSON.stringify(counts));
+      card.querySelector(".badge").textContent = c + "/" + rep;
+      if (c >= rep){
+        card.classList.add("done");
+        if (navigator.vibrate) navigator.vibrate(20);
+        toast("تم بحمد الله ✓");
+      }
+    });
+  });
+}
+
+$("#resetBtn").addEventListener("click", () => {
+  const sec = SECTIONS.find(s => s.id === current);
+  sec.items.forEach((_, i) => delete counts[sec.id + "-" + i]);
+  localStorage.setItem("azkar_counts", JSON.stringify(counts));
+  renderSection();
+  toast("تم تصفير القسم");
+});
+
+renderTabs();
+renderSection();
+</script>
+</body>
+</html>
