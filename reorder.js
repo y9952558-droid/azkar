@@ -10,26 +10,29 @@
     "أذكار النوم",
     "بعد الصلاة"
   ];
+  var busy = false;
 
   function reorder(){
     var tabs = document.getElementById("tabs");
-    if (!tabs) return;
+    if (!tabs || busy) return;
     var items = Array.prototype.slice.call(tabs.children);
-    items.sort(function(a, b){
+    if (!items.length) return;
+    var sorted = items.slice().sort(function(a,b){
       var ia = ORDER.indexOf(a.textContent.trim());
       var ib = ORDER.indexOf(b.textContent.trim());
       if (ia === -1) ia = 99;
       if (ib === -1) ib = 99;
       return ia - ib;
     });
-    items.forEach(function(el){ tabs.appendChild(el); });
+    var changed = false;
+    for (var i=0;i<items.length;i++){ if (items[i] !== sorted[i]) { changed = true; break; } }
+    if (!changed) return;
+    busy = true;
+    sorted.forEach(function(el){ tabs.appendChild(el); });
+    setTimeout(function(){ busy = false; }, 60);
   }
 
-  var tabs = document.getElementById("tabs");
-  if (tabs){
-    new MutationObserver(function(){ reorder(); }).observe(tabs, { childList: true });
-  }
-  setTimeout(reorder, 100);
-  setTimeout(reorder, 600);
-  setTimeout(reorder, 1500);
+  reorder();
+  var n = 0;
+  var iv = setInterval(function(){ reorder(); if (++n > 30) clearInterval(iv); }, 300);
 })();
