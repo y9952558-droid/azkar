@@ -1,4 +1,4 @@
-const CACHE = "azkar-v3";
+const CACHE = "azkar-v6";
 const FILES = ["./", "./index.html", "./photo.webp", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
